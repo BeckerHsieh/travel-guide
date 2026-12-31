@@ -1,0 +1,6 @@
+
+# Shared Artifacts 敏感隔離區
+logs-raw/
+*.env
+*.key
+*.pem

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#23406B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="台中南投">
+<title>台中南投 5 天自由行</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{--blue:#23406B;--red:#D9482F;--yellow:#F2B441;--pink:#E58FA6;--green:#2F7D6B;--water:#7FB9D6;--bg:#EEF4F3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--blue);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+main,header{max-width:560px;margin:0 auto;padding:0 14px}
+h1{font-size:26px;margin:14px 0 8px;text-align:center;line-height:1.35}
+h2{font-size:21px;margin:22px 0 10px}
+h3{font-size:18px;margin:0 0 4px;line-height:1.5}
+p{margin:4px 0}
+a{color:var(--blue)}
+.card{background:#fff;border:1.5px solid var(--blue);border-radius:16px;padding:14px;margin:12px 0}
+button,.btn{font:inherit;color:var(--blue);background:#fff;border:1.5px solid var(--blue);border-radius:16px;min-height:44px;padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select{font:inherit;color:var(--blue);border:1.5px solid var(--blue);border-radius:10px;padding:8px;min-height:44px;width:100%;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+nav button{min-height:64px;font-weight:700;font-size:17px}
+nav span{font-size:24px}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.days button{padding:6px 0;flex-direction:column;line-height:1.35;gap:0;font-size:13px}
+.days b{font-size:17px}
+.sample{display:inline-block;background:var(--yellow);color:var(--blue);border-radius:6px;font-size:13px;font-weight:700;padding:0 6px;vertical-align:middle}
+.must{display:inline-block;background:var(--red);color:#fff;border-radius:6px;font-size:13px;font-weight:700;padding:0 7px}
+#info{position:sticky;top:6px;z-index:5;padding:0;margin-top:12px}
+#info summary{padding:10px 14px;cursor:pointer;font-weight:700}
+#info .body{padding:0 14px 12px;max-height:55vh;overflow:auto}
+.stop{padding:0;overflow:hidden}
+.stop>.tag{padding:4px 14px;font-weight:700;border-bottom:1.5px solid var(--blue);display:flex;justify-content:space-between;gap:8px}
+.stop>.in{padding:12px 14px}
+.spot .tag{background:var(--water)}.food .tag{background:var(--yellow)}.shop .tag{background:var(--pink)}.stay .tag{background:#E3E7EC}
+.stop.done .in{background:#E6F1EE}
+.stop.done h3{text-decoration:line-through}
+.go{margin:0 0 0 18px;padding:6px 0 6px 14px;border-left:3px dashed var(--green);font-size:16px}
+.pop{animation:pop .45s cubic-bezier(.3,1.4,.6,1) backwards}
+#map{width:100%;height:58vh;min-height:320px;border:1.5px solid var(--blue);border-radius:16px;background:#fff;display:block;scroll-margin-top:8px}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 0}
+.chips button{padding:4px 0}
+.spot-row{width:100%;justify-content:flex-start;text-align:left;margin-top:6px;border-radius:12px;padding:4px 10px;gap:8px;line-height:1.4}
+.spot-row i{font-style:normal;font-weight:900;flex:none;width:1.4em}
+.spot-row span{flex:1}
+#count{padding:8px 14px}
+#count .big{font-size:22px}
+#count p{display:inline-block;margin-right:8px}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.back{width:100%;margin:18px 0 30px;background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--water);padding:4px 0}
+ul.list label{flex:1;display:flex;align-items:center;gap:10px;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--green)}
+progress{width:100%;height:16px;accent-color:var(--green)}
+.big{font-size:30px;font-weight:900;color:var(--red);line-height:1.4}
+.field{display:block;margin-top:8px;font-weight:700}
+svg.hero{width:100%;height:auto;display:block;border:1.5px solid var(--blue);border-radius:16px;background:#fff}
+.lantern{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite alternate}
+.steam{animation:steam 3s ease-in-out infinite}
+.wave{animation:wave 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes wave{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="top">
+  <h1>台中南投 5 天自由行</h1>
+  <nav id="nav" aria-label="主選單"><p>按鈕沒有出現時，請改用 Safari 或 Chrome 開啟網頁（檔案預覽無法操作）。</p></nav>
+</header>
+<main>
+  <section id="home">
+    <div class="card" id="count" aria-live="polite"></div>
+    <div class="chips" id="hdays"></div>
+    <iframe id="map" title="Google 地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <div id="detail" aria-live="polite"></div>
+    <div id="spots"></div>
+    <div class="card">
+      <p><b>日期</b>　2027/1/29（五）～2/2（二），5 天 4 夜</p>
+      <p><b>成員</b>　3 大 3 小（18、16、12 歲）</p>
+      <p><b>交通</b>　自駕一台車，淡水出發、回淡水</p>
+      <p><span class="sample">範例</span> 時間、車程、預算與推薦內容皆為示範，出發前請查證。</p>
+    </div>
+    <svg class="hero" viewBox="0 0 360 220" role="img" aria-label="日月潭群山、纜車、臺中歌劇院、紅燈籠與熱食的插畫">
+      <circle cx="300" cy="44" r="20" fill="#F2B441"/>
+      <path d="M0 140 70 62l48 54 52-70 66 84 44-42 80 60v20H0z" fill="#2F7D6B"/>
+      <path d="M150 34 360 78" stroke="#23406B" stroke-width="2" fill="none"/>
+      <g class="lantern"><path d="M225 50v12" stroke="#23406B" stroke-width="2"/><rect x="212" y="62" width="28" height="22" rx="7" fill="#E58FA6" stroke="#23406B" stroke-width="2"/></g>
+      <rect y="140" width="360" height="80" fill="#7FB9D6"/>
+      <g class="wave" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"><path d="M150 160q12-8 24 0t24 0t24 0"/><path d="M210 188q12-8 24 0t24 0t24 0"/><path d="M110 204q12-8 24 0t24 0"/></g>
+      <g stroke="#23406B" stroke-width="2.5">
+        <path d="M20 182V100h120v82z" fill="#fff"/>
+        <path d="M38 100c0 30 22 24 22 48s-18 16-18 34h34c0-18-14-14-14-34s24-18 24-48zM98 100c0 26 18 24 18 42s-20 18-20 40h34c0-24-14-20-14-38s18-18 16-44z" fill="#EEF4F3"/>
+      </g>
+      <g stroke="#23406B" stroke-width="2">
+        <path d="M0 12q60 18 120 0" fill="none"/>
+        <g class="lantern"><path d="M30 19v10"/><ellipse cx="30" cy="42" rx="11" ry="13" fill="#D9482F"/></g>
+        <g class="lantern" style="animation-delay:-1.2s"><path d="M62 21v10"/><ellipse cx="62" cy="44" rx="11" ry="13" fill="#D9482F"/></g>
+        <g class="lantern" style="animation-delay:-2.4s"><path d="M94 18v10"/><ellipse cx="94" cy="41" rx="11" ry="13" fill="#D9482F"/></g>
+        <path d="M282 190c0-34 56-34 56 0z" fill="#fff"/><path d="M276 190h68l-8 16h-52z" fill="#F2B441"/>
+      </g>
+      <g stroke="#23406B" stroke-width="3" fill="none" stroke-linecap="round"><path class="steam" d="M298 160q-8-8 0-16t0-14"/><path class="steam" style="animation-delay:-1.5s" d="M320 160q-8-8 0-16t0-14"/></g>
+    </svg>
+    <button class="back" data-back>⬆️ 返回主選單</button>
+  </section>
+
+  <section id="plan" hidden>
+    <div class="days" id="days"></div>
+    <details class="card" id="info"></details>
+    <div class="row">
+      <button data-rain="0">☀️ 晴天行程</button>
+      <button data-rain="1">🌧️ 雨天替代</button>
+    </div>
+    <div id="timeline"></div>
+    <div class="card" id="money"></div>
+  </section>
+
+  <section id="todo" hidden></section>
+  <section id="stay" hidden></section>
+</main>
+
+<script>
+/* ===== 資料區：之後要改行程、住宿、清單、天氣，只改這一段 =====
+   地點格式：[類型, 時間, 名稱, 資料, 交通]
+   類型 spot景點 food美食 shop購物 stay住宿/中性
+   交通 [方式, 分鐘, 公里, 步行分鐘, 備註]，表示「從上一站到這裡」；皆為估計值 */
+const PEOPLE = 6;
+const START = "2027-01-29", END = "2027-02-02";
+
+const HOTELS = {
+  liming:{name:"中華電信學院黎明會館", q:"台中 中華電信學院黎明會館", area:"台中", nights:"1/29（五）"},
+  sunmoon:{name:"中華電信日月潭會館", q:"中華電信日月潭會館", area:"南投 日月潭", nights:"1/30（六）、1/31（日）"},
+  fuyu:{name:"馥御花園酒店 Floramos Hotel", q:"彰化 田中 馥御花園酒店 Floramos Hotel", area:"彰化 田中", nights:"2/1（一）"}
+};
+
+const DAYS = [
+{date:"1/29", week:"五", title:"淡水 → 台中", hotel:"liming",
+ weather:{icon:"⛅", hi:22, lo:15, rain:20, wear:"薄長袖加外套，早出發可多帶一件。"},
+ items:[
+  ["stay","07:00","淡水（出發）",{note:"週五出發，出門前先查國道路況。",q:"新北市淡水區"}],
+  ["food","10:00","王記菜頭粿糯米腸",{kind:"台式早午餐",dish:"菜頭粿、糯米腸",budget:600,book:"現場排隊"},["開車",150,160,0,"國道，附近找停車場"]],
+  ["food","10:45","老賴紅茶",{kind:"飲料",dish:"紅茶、豆漿紅茶",budget:200,book:"外帶免訂位"},["開車",10,3]],
+  ["spot","11:30","臺中國家歌劇院",{stay:"90 分鐘",must:1,note:"曲牆建築與空中花園。"},["開車",20,6,5,"停周邊停車場"]],
+  ["shop","13:30","審計新村",{goods:"文創小物、手作點心",hours:"約 11:00–19:00",pay:"部分攤位限現金",note:"午餐可在園區解決。"},["開車",15,4,5]],
+  ["spot","15:30","草悟道",{stay:"60 分鐘",note:"綠園道散步，12 歲小朋友可放電。"},["步行",15,1]],
+  ["food","18:00","逢甲夜市",{kind:"夜市小吃",dish:"大腸包小腸、起司馬鈴薯",budget:1800,book:"免訂位，留意集合點"},["開車",25,6,10,"停車位少，提早到"]],
+  ["stay","21:00","中華電信學院黎明會館",{note:"辦理入住。",q:"台中 中華電信學院黎明會館"},["開車",15,4]]
+ ],
+ rain:{"草悟道":["spot","15:30","國立自然科學博物館",{stay:"2 小時",note:"室內展館，雨天備案。"},["開車",10,2]]}
+},
+{date:"1/30", week:"六", title:"台中 → 埔里 → 日月潭", hotel:"sunmoon",
+ weather:{icon:"☀️", hi:21, lo:12, rain:10, wear:"洋蔥式穿搭，湖邊傍晚偏涼。"},
+ items:[
+  ["stay","08:30","中華電信學院黎明會館",{note:"退房出發。",q:"台中 中華電信學院黎明會館"}],
+  ["spot","10:00","紙教堂",{stay:"90 分鐘",must:1,q:"埔里 紙教堂 新故鄉見學園區"},["開車",60,55,0,"國道 6 號"]],
+  ["spot","12:00","妮娜巧克力夢想城堡",{stay:"90 分鐘",note:"可在埔里用午餐。",q:"埔里 妮娜巧克力夢想城堡"},["開車",15,6]],
+  ["shop","15:00","伊達邵老街",{goods:"小米麻糬、紅茶、邵族手工藝",hours:"約 10:00–21:00",pay:"現金為主"},["開車",45,25,5,"假日車位緊張"]],
+  ["food","16:00","東東刈包",{kind:"小吃",dish:"刈包",budget:500,book:"現場購買"},["步行",5,0.3]],
+  ["food","17:30","麓司岸餐坊",{kind:"原住民風味餐",dish:"山豬肉、總統魚",budget:3000,book:"6 人建議先訂位"},["步行",5,0.3]],
+  ["stay","19:30","中華電信日月潭會館",{note:"辦理入住。"},["開車",15,6]]
+ ],
+ rain:{"妮娜巧克力夢想城堡":["spot","12:00","埔里酒廠",{stay:"60 分鐘",note:"室內展區，駕駛勿試飲。"},["開車",15,6]]}
+},
+{date:"1/31", week:"日", title:"日月潭", hotel:"sunmoon",
+ weather:{icon:"🌤️", hi:21, lo:12, rain:20, wear:"防風外套，遊湖風大。"},
+ items:[
+  ["stay","08:30","中華電信日月潭會館",{note:"續住，輕裝出門。"}],
+  ["spot","09:00","伊達邵碼頭",{stay:"20 分鐘",note:"購買船票。"},["開車",15,6,5]],
+  ["spot","09:30","玄光寺",{stay:"40 分鐘",must:1,note:"湖景步道，之後搭船回伊達邵。",q:"日月潭 玄光寺"},["遊湖船",15,null,5,"伊達邵 → 玄光碼頭"]],
+  ["spot","10:45","日月潭纜車",{stay:"90 分鐘",must:1,note:"出發前確認是否停駛保養。",q:"日月潭纜車 日月潭站"},["遊湖船＋步行",30,null,10,"回伊達邵後步行往纜車站"]],
+  ["food","12:45","新山味餐廳",{kind:"台式合菜",dish:"湖鮮、山產",budget:3000,book:"6 人建議先訂位",q:"日月潭 新山味餐廳"},["開車",15,6]],
+  ["spot","14:30","向山遊客中心",{stay:"2 小時",must:1,note:"清水模建築與湖畔步道。"},["開車",20,8]],
+  ["stay","17:30","中華電信日月潭會館",{note:"回住宿休息。"},["開車",25,10]]
+ ],
+ rain:{"伊達邵碼頭":null,"玄光寺":null,"日月潭纜車":["spot","10:00","日月潭文武廟",{stay:"60 分鐘",note:"有屋簷可避雨；纜車與遊湖依天候取消。"},["開車",20,8]]}
+},
+{date:"2/1", week:"一", title:"日月潭 → 車埕 → 田尾 → 田中", hotel:"fuyu",
+ weather:{icon:"☀️", hi:23, lo:14, rain:10, wear:"白天舒適，帶薄外套與防曬。"},
+ items:[
+  ["stay","09:00","中華電信日月潭會館",{note:"退房出發。"}],
+  ["spot","09:45","車埕老街",{stay:"2 小時",must:1,note:"鐵道與木業小鎮，可在此午餐。",q:"車埕老街"},["開車",30,15]],
+  ["spot","13:30","田尾公路花園",{stay:"90 分鐘",note:"可租自行車。",q:"彰化 田尾公路花園"},["開車",75,60]],
+  ["spot","15:15","怡心園",{stay:"60 分鐘",q:"田尾 怡心園"},["開車",5,1]],
+  ["stay","17:00","馥御花園酒店 Floramos Hotel",{note:"辦理入住。",q:"彰化 田中 馥御花園酒店 Floramos Hotel"},["開車",20,10]]
+ ],
+ rain:{"田尾公路花園":["spot","13:30","車埕木業展示館周邊室內展區",{stay:"60 分鐘",note:"在車埕多停留避雨。",q:"車埕木業展示館"},["步行",5,0.3]],"怡心園":null}
+},
+{date:"2/2", week:"二", title:"田中 → 鹿港 → 淡水", hotel:null,
+ weather:{icon:"🌬️", hi:20, lo:14, rain:20, wear:"鹿港風大，帶防風外套。"},
+ items:[
+  ["stay","09:00","馥御花園酒店 Floramos Hotel",{note:"退房出發。",q:"彰化 田中 馥御花園酒店 Floramos Hotel"}],
+  ["shop","10:00","鹿港老街",{goods:"牛舌餅、鳳眼糕",hours:"約 10:00–18:00",pay:"現金為主",note:"午餐可吃蚵仔煎、麵線糊。"},["開車",45,30]],
+  ["spot","12:30","鹿港天后宮",{stay:"45 分鐘",must:1},["步行",15,1]],
+  ["spot","13:45","桂花巷藝術村",{stay:"60 分鐘",q:"鹿港 桂花巷藝術村"},["步行",15,1]],
+  ["stay","18:30","淡水（回家）",{note:"中途到服務區休息，避免疲勞駕駛。",q:"新北市淡水區"},["開車",210,190]]
+ ],
+ rain:{"桂花巷藝術村":["spot","13:45","台灣玻璃館",{stay:"90 分鐘",note:"室內展館。",q:"彰濱 台灣玻璃館"},["開車",20,9]]}
+}
+];
+
+const SOUVENIRS = [
+  ["台中","太陽餅、鳳梨酥","太陽餅易碎，放上層。"],
+  ["埔里・日月潭","紅茶、巧克力、小米麻糬","麻糬保存期限短，最後一天前吃完。"],
+  ["車埕・田尾","木作小物、盆栽","盆栽在車內要固定。"],
+  ["鹿港","牛舌餅、鳳眼糕","回程當天買，注意賞味期限。"]
+];
+const CHECKLIST = {
+  "行前待辦":["確認三間住宿訂房","汽車保養、胎壓與油量","ETC 儲值","確認纜車與遊湖船營運時間","餐廳訂位（6 人）","下載離線地圖"],
+  "行李準備":["身分證、健保卡","駕照、行照","每人限一件行李（後車廂空間有限）","保暖外套","雨具","常備藥、暈車藥","手機充電器、車充","盥洗用品"]
+};
+/* ===== 資料區結束 ===== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "tc-nt-2027";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+store.done ||= {}; store.money ||= []; store.hotel ||= {};
+store.list ||= Object.entries(CHECKLIST).flatMap(([g, a]) => a.map((t, i) => ({id:g + i, g, t, ok:false})));
+let canSave = true;
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(store)); }
+  catch (e) { if (canSave) { canSave = false; alert("此瀏覽器無法儲存資料，關閉網頁後紀錄會消失。"); } }
+}
+
+const mapUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const mapBtn = (q, t="🗺️ 地圖") => `<a class="btn" href="${mapUrl(q)}" target="_blank" rel="noopener">${t}</a>`;
+/* 店名較常見的地點補上地區，避免地圖找到別的縣市 */
+const AREA = {"王記菜頭粿糯米腸":"台中","老賴紅茶":"台中","審計新村":"台中","草悟道":"台中","逢甲夜市":"台中","伊達邵老街":"南投 魚池","東東刈包":"日月潭 伊達邵","麓司岸餐坊":"日月潭 伊達邵","伊達邵碼頭":"南投 魚池","向山遊客中心":"日月潭","鹿港老街":"彰化","鹿港天后宮":"彰化"};
+const q = it => it[3].q || (AREA[it[2]] ? AREA[it[2]] + " " + it[2] : it[2]);
+const money = n => "NT$ " + Math.round(n).toLocaleString("zh-TW");
+const back = `<button class="back" data-back>⬆️ 返回主選單</button>`;
+
+const TABS = [["home","🏞️","總覽"],["plan","🗓️","每日行程"],["todo","✅","行前清單"],["stay","🏨","住宿速查"]];
+$("#nav").innerHTML = TABS.map(([id,i,t]) => `<button data-tab="${id}"><span aria-hidden="true">${i}</span>${t}</button>`).join("");
+function showTab(id){
+  TABS.forEach(([t]) => $("#"+t).hidden = t !== id);
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id));
+  if (id === "stay") renderStay();
+  if (id === "home") { renderCount(); renderHome(); }
+}
+
+/* 目前時間（台灣）。網址加 ?now=2027-01-30T10:00 可預覽旅途中的畫面 */
+function now(){
+  const test = new URLSearchParams(location.search).get("now");
+  const d = test ? new Date(test + "+08:00") : new Date();
+  const t = new Date(d.getTime() + 8*3600e3).toISOString();
+  return {date:t.slice(0,10), time:t.slice(11,16)};
+}
+const dayDiff = (a,b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const total = () => store.money.reduce((s,m) => s + m.amt, 0);
+
+let day = 0, rain = [false,false,false,false,false];
+function plan(i){
+  const d = DAYS[i];
+  if (!rain[i]) return d.items;
+  return d.items.map(it => it[2] in d.rain ? d.rain[it[2]] : it).filter(Boolean);
+}
+
+function renderCount(){
+  const n = now(); let h;
+  if (n.date < START) h = `<p>距離出發還有</p><p class="big">${dayDiff(n.date, START)} 天</p>`;
+  else if (n.date > END) h = `<p class="big">旅程已完成 🎉</p><p>總花費 ${money(total())}</p>`;
+  else {
+    const i = dayDiff(START, n.date), next = plan(i).find(it => it[1] >= n.time);
+    h = `<p class="big">旅行第 ${i+1} 天</p><p>${next ? `下一站 <b>${next[1]} ${esc(next[2])}</b>` : "今天行程結束，好好休息。"}</p>${next ? `<div class="row">${mapBtn(q(next),"🧭 查看下一站")}</div>` : ""}`;
+  }
+  $("#count").innerHTML = h;
+}
+
+/* 首頁地圖：免 API 金鑰的嵌入網址 */
+let hd = null, picked = null; /* hd：null 為全程 */
+const ROUTE_ALL = ["新北市淡水區","台中市西屯區","埔里 紙教堂","日月潭","車埕車站","田尾公路花園","田中車站","鹿港老街","新北市淡水區"];
+const embed = o => "https://maps.google.com/maps?" + new URLSearchParams({...o, hl:"zh-TW", output:"embed"});
+const routeEmbed = pts => embed({saddr:pts[0], daddr:pts.slice(1).join(" to:")});
+const letter = n => String.fromCharCode(65 + n);
+function setMap(url){ const m = $("#map"); if (m.getAttribute("src") !== url) m.src = url; }
+function renderHome(){
+  $("#hdays").innerHTML = `<button data-hd="all" aria-selected="${hd===null}">全程</button>` +
+    DAYS.map((x,i) => `<button data-hd="${i}" aria-selected="${hd===i}">${x.date}</button>`).join("");
+  $("#spots").innerHTML = DAYS.map((x,i) => (hd !== null && hd !== i) ? "" :
+    `<div class="card"><h3>第 ${i+1} 天・${x.date}（${x.week}）${x.title}</h3>` +
+    plan(i).map((it,n) => `<button class="spot-row" data-spot="${i}:${n}" aria-pressed="${picked===i+":"+n}"><i>${letter(n)}</i><span>${TYPE[it[0]].split(" ")[0]} ${esc(it[2])}${it[3].must ? ' <b class="must">必去</b>' : ""}</span><small>${it[1]}</small></button>`).join("") +
+    `<div class="row"><button data-go="${i}">看當天詳細行程</button></div></div>`).join("");
+  if (picked) {
+    const [i,n] = picked.split(":").map(Number), items = plan(i), it = items[n];
+    setMap(embed({q:q(it), z:15}));
+    $("#detail").innerHTML = (n ? transit(items[n-1], it, changedLeg(i, items[n-1], it)) : "") + card(it, i, 0) +
+      `<div class="row"><button data-route>↩ 回到路線圖</button></div>`;
+  } else {
+    setMap(routeEmbed(hd === null ? ROUTE_ALL : plan(hd).map(q)));
+    $("#detail").innerHTML = `<p>${hd === null ? "全程路線（依區域）" : "當天開車路線（搭船、步行路段僅供參考）"}。點景點看完整資訊。</p>`;
+  }
+}
+
+function routeLinks(items){
+  const pts = items.map(q), out = [];
+  /* 手機版 Google 地圖最多 3 個中途點，所以每段 5 個地點 */
+  for (let i = 0; i < pts.length - 1; i += 4) {
+    const s = pts.slice(i, i+5);
+    const u = new URLSearchParams({api:1, origin:s[0], destination:s[s.length-1], travelmode:"driving"});
+    if (s.length > 2) u.set("waypoints", s.slice(1,-1).join("|"));
+    out.push(`<a class="btn" href="https://www.google.com/maps/dir/?${u}" target="_blank" rel="noopener">🚗 路線 ${out.length+1}</a>`);
+  }
+  return out.join("");
+}
+
+/* 雨天換掉上一站時，原本的車程估計不再適用 */
+function changedLeg(i, prev, it){
+  const s = DAYS[i].items;
+  return rain[i] && s.includes(it) && s[s.indexOf(it)-1] !== prev;
+}
+function transit(prev, it, changed){
+  const g = it[4]; if (!g) return "";
+  let [mode, mins, km, walk, note] = g;
+  const icon = mode.startsWith("開車") ? "🚗" : mode.startsWith("步行") ? "🚶" : "⛴️";
+  const est = changed ? "時間距離請以地圖為準" : `約 ${mins} 分鐘${km != null ? `・約 ${km} 公里` : ""}`;
+  if (changed && prev[2] !== it[2]) { mode = "開車／步行"; walk = 0; note = ""; }
+  return `<div class="go">${icon} <b>${mode}</b>　${est}<br>${esc(prev[2])} → ${esc(it[2])}${walk ? `<br>🚶 步行約 ${walk} 分鐘` : ""}${note ? `<br>${esc(note)}` : ""}</div>`;
+}
+
+const TYPE = {spot:"📍 景點", food:"🍜 美食", shop:"🛍️ 購物", stay:"🏠 住宿／出發"};
+function card(it, i, n){
+  const [type, time, name, x] = it, id = i + "|" + time + "|" + name, done = store.done[id];
+  const rows = [["停留",x.stay],["類型",x.kind],["招牌",x.dish],["預算",x.budget && `${money(x.budget)}（6 人）`],["訂位",x.book],["推薦",x.goods],["營業",x.hours],["付款",x.pay]]
+    .filter(r => r[1]).map(r => `<p><b>${r[0]}</b>　${esc(r[1])}</p>`).join("");
+  return `<article class="card stop ${type} ${done ? "done" : ""} pop" style="animation-delay:${n*70}ms">
+    <div class="tag"><span>${TYPE[type]}</span><span>${time}</span></div>
+    <div class="in"><h3>${esc(name)} ${x.must ? '<span class="must">必去</span>' : ""}</h3>${rows}${x.note ? `<p>${esc(x.note)}</p>` : ""}
+    <div class="row">${mapBtn(q(it))}<button data-done="${esc(id)}" aria-pressed="${!!done}">${done ? "✓ 已完成" : "標記完成"}</button></div></div></article>`;
+}
+
+function renderDay(animate = true){
+  const d = DAYS[day], items = plan(day), w = d.weather, h = d.hotel && HOTELS[d.hotel];
+  $("#days").innerHTML = DAYS.map((x,i) => `<button data-day="${i}" aria-selected="${i===day}"><b>${x.date}</b>週${x.week}<span>第${i+1}天</span></button>`).join("");
+  $("#info").innerHTML = `<summary>${w.icon} ${w.lo}–${w.hi}°C・☔${w.rain}%・🏨 ${h ? h.name : "返家"}</summary>
+    <div class="body"><p><span class="sample">範例天氣</span> 最高 ${w.hi}°C／最低 ${w.lo}°C，降雨機率 ${w.rain}%</p><p><b>穿搭</b>　${w.wear}</p>
+    <div class="row"><a class="btn" href="https://www.cwa.gov.tw/" target="_blank" rel="noopener">中央氣象署預報</a></div>
+    ${h ? `<p><b>${h.name}</b><br>地址：${esc(store.hotel[d.hotel]?.addr || "待填（到「住宿速查」填寫）")}<br>停車：${esc(store.hotel[d.hotel]?.park || "待確認")}</p><div class="row">${mapBtn(store.hotel[d.hotel]?.addr || h.q, "🗺️ 住宿地圖")}</div>` : "<p>今天返回淡水。</p>"}</div>`;
+  document.querySelectorAll("[data-rain]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.rain === +rain[day]));
+  $("#timeline").innerHTML = `<h2>${d.title} <span class="sample">範例</span></h2>
+    <p>${rain[day] ? "🌧️ 雨天替代方案" : "☀️ 晴天行程"}・時間與車程為估計值</p><div class="row">${routeLinks(items)}</div>` +
+    items.map((it,n) => {
+      const prev = items[n-1];
+      return (prev ? transit(prev, it, changedLeg(day, prev, it)) : "") + card(it, day, n);
+    }).join("");
+  if (!animate) document.querySelectorAll(".pop").forEach(e => e.classList.remove("pop"));
+  renderMoney();
+}
+
+function renderMoney(){
+  const list = store.money.filter(m => m.day === day), sum = list.reduce((s,m) => s+m.amt, 0);
+  $("#money").innerHTML = `<h3>💰 ${DAYS[day].date} 花費紀錄</h3>
+    <form id="addMoney"><label class="field">項目<input name="t" required maxlength="40" placeholder="例如：午餐"></label>
+    <label class="field">金額（新台幣）<input name="a" type="number" inputmode="numeric" min="1" step="1" required></label>
+    <div class="row"><button>＋ 新增花費</button></div></form>
+    <ul class="list">${list.map(m => `<li><span style="flex:1">${esc(m.t)}</span><b>${money(m.amt)}</b><button data-delm="${m.id}" aria-label="刪除 ${esc(m.t)}">✕</button></li>`).join("")}</ul>
+    <p><b>當日合計 ${money(sum)}</b>　平均每人 ${money(sum/PEOPLE)}</p>` + back;
+}
+
+function renderTodo(){
+  const all = store.list, ok = all.filter(x => x.ok).length;
+  $("#todo").innerHTML = `<div class="card"><h3>準備進度</h3><p>已完成 ${ok}／${all.length} 項（${all.length ? Math.round(ok/all.length*100) : 0}%）</p><progress max="${all.length||1}" value="${ok}"></progress></div>` +
+    Object.keys(CHECKLIST).map(g => `<div class="card"><h3>${g}</h3><ul class="list">${all.filter(x => x.g===g).map(x =>
+      `<li><label><input type="checkbox" data-check="${x.id}" ${x.ok?"checked":""}><span>${esc(x.t)}</span></label><button data-del="${x.id}" aria-label="移除 ${esc(x.t)}">✕</button></li>`).join("")}</ul>
+      <form class="row" data-add="${g}"><input name="t" required maxlength="40" placeholder="新增項目" aria-label="新增${g}"><button>＋ 新增</button></form></div>`).join("") + back;
+}
+
+const FIELDS = [["addr","詳細地址"],["park","停車方式"],["station","最近車站與步行時間（選填）"],["in","入住時間"],["out","退房時間"],["room","房型與間數"],["no","訂房編號"]];
+function renderStay(){
+  $("#stay").innerHTML = `<h2>住宿</h2><p>已訂房。資料請照訂房確認信填寫，只存在這支手機。</p>` +
+    Object.entries(HOTELS).map(([k,h]) => { const v = store.hotel[k] || {};
+      return `<div class="card"><h3>${h.name}</h3><p>${h.area}・${h.nights}</p>
+      ${FIELDS.map(([f,t]) => `<label class="field">${t}<input data-hotel="${k}" data-f="${f}" value="${esc(v[f]||"")}" placeholder="待填"></label>`).join("")}
+      <div class="row"><button data-nav="${k}">🗺️ 開啟 Google 地圖</button></div></div>`; }).join("") +
+    `<h2>伴手禮 <span class="sample">範例</span></h2>` + SOUVENIRS.map(s => `<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p><p>${s[2]}</p></div>`).join("") +
+    `<p>本國旅客在台購物不適用外籍旅客退稅；記得索取發票或存載具。</p>
+    <h2>旅遊資訊速查</h2><div class="card">
+    <p>報案 <a href="tel:110">110</a>・救護消防 <a href="tel:119">119</a></p>
+    <p>高速公路服務專線 <a href="tel:1968">1968</a></p>
+    <p>觀光諮詢熱線 <a href="tel:0800011765">0800-011-765</a></p>
+    <div class="row"><a class="btn" href="https://1968.freeway.gov.tw/" target="_blank" rel="noopener">國道路況</a><a class="btn" href="https://www.cwa.gov.tw/" target="_blank" rel="noopener">天氣預報</a><a class="btn" href="https://www.sunmoonlake.gov.tw/" target="_blank" rel="noopener">日月潭風景區</a></div></div>
+    <h2>5 天總支出</h2><div class="card">${DAYS.map((d,i) => `<p>${d.date}（${d.week}）　${money(store.money.filter(m=>m.day===i).reduce((s,m)=>s+m.amt,0))}</p>`).join("")}
+    <p class="big">${money(total())}</p><p>平均每人 ${money(total()/PEOPLE)}</p></div>` + back;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const s = b.dataset;
+  if (s.tab) showTab(s.tab);
+  else if ("back" in s) $("#top").scrollIntoView();
+  else if (s.hd) { hd = s.hd === "all" ? null : +s.hd; picked = null; renderHome(); }
+  else if (s.spot) { picked = s.spot; renderHome(); $("#map").scrollIntoView(); }
+  else if ("route" in s) { picked = null; renderHome(); }
+  else if (s.go) { day = +s.go; renderDay(); showTab("plan"); $("#top").scrollIntoView(); }
+  else if (s.day) { day = +s.day; renderDay(); }
+  else if (s.rain) { rain[day] = s.rain === "1"; renderDay(); }
+  else if (s.done) { store.done[s.done] = !store.done[s.done]; save(); renderDay(false); if (!$("#home").hidden) renderHome(); }
+  else if (s.delm) { store.money = store.money.filter(m => m.id !== +s.delm); save(); renderMoney(); }
+  else if (s.del) { store.list = store.list.filter(x => x.id !== s.del); save(); renderTodo(); }
+  else if (s.nav) window.open(mapUrl(store.hotel[s.nav]?.addr || HOTELS[s.nav].q), "_blank", "noopener");
+});
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, t = f.elements.t.value.trim(); if (!t) return;
+  if (f.id === "addMoney") {
+    const amt = Math.round(+f.elements.a.value); if (!(amt > 0)) return;
+    store.money.push({id:Date.now(), day, t, amt}); save(); renderMoney();
+  } else { store.list.push({id:"u" + Date.now(), g:f.dataset.add, t, ok:false}); save(); renderTodo(); }
+});
+document.addEventListener("change", e => {
+  const s = e.target.dataset;
+  if (s.check) { store.list.find(x => x.id === s.check).ok = e.target.checked; save(); renderTodo(); }
+});
+document.addEventListener("input", e => {
+  const s = e.target.dataset;
+  if (s.hotel) { (store.hotel[s.hotel] ||= {})[s.f] = e.target.value.trim(); save(); renderDay(false); }
+});
+
+const today = now().date;
+if (today >= START && today <= END) day = dayDiff(START, today);
+renderDay(); renderTodo(); renderStay(); showTab("home");
+setInterval(renderCount, 60000);
+</script>
+</body>
+</html>
